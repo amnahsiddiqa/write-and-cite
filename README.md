@@ -40,7 +40,7 @@ The two tools read each paper's details from the running Zotero app, so there is
 
 ## Install
 
-**Option 1, let Claude do it.** Download [`docs/zotero-claude-mcp-guide.html`](docs/zotero-claude-mcp-guide.html), open Claude in the folder where you saved it, and send the prompt from section 2.1 of the guide. The guide contains the three skill files.
+**Option 1, let Claude do it.** Download [`docs/zotero-claude-mcp-guide.html`](docs/zotero-claude-mcp-guide.html), open Claude in the folder where you saved it, and send the prompt from section 1.2 of the guide. The guide contains the three skill files.
 
 **Option 2, by hand.**
 
