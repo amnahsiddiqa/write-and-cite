@@ -47,6 +47,15 @@
   svg .box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
   svg .you { stroke: var(--accent); }
   svg .app { fill: var(--code); stroke: var(--line); stroke-width: 1.5; }
+  svg .zone { stroke-width: 1.5; fill-opacity: 0.13; }
+  svg rect.z1 { fill: #3b82c4; stroke: #3b82c4; }
+  svg rect.z2 { fill: #2e9d6a; stroke: #2e9d6a; }
+  svg rect.z3 { fill: #d08a1e; stroke: #d08a1e; }
+  svg .zh { font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em; }
+  svg text.z1 { fill: #3b82c4; }
+  svg text.z2 { fill: #2e9d6a; }
+  svg text.z3 { fill: #c07c12; }
+  svg .zs { font-size: 11.5px; fill: var(--muted); }
   svg .arrow { stroke: var(--muted); stroke-width: 1.5; }
   pre.prompt { white-space: pre-wrap; }
   pre.prompt code { white-space: pre-wrap; }
@@ -223,69 +232,81 @@ claude mcp list</code></pre>
 </table>
 
 <figure>
-<svg viewBox="0 0 760 590" role="img" aria-label="Schematic: Claude searches and adds papers in Zotero through the MCP server, writes a draft with Zotero item keys, converts it to a Word file, and Word's Zotero tab connects the citations back to Zotero.">
+<svg viewBox="0 0 760 696" role="img" aria-label="Schematic with three coloured zones. Blue zone, the Zotero MCP server: Claude searches Zotero and adds references. Green zone, the zotero-cite skill: Claude writes a draft citing by item key and the converter turns it into a Word document. Orange zone, Zotero's Word plugin: Refresh in Word formats the citations.">
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/>
     </marker>
   </defs>
 
-  <rect class="app" x="20" y="30" width="150" height="540" rx="12"/>
-  <text class="t" x="95" y="62" text-anchor="middle">Zotero</text>
-  <text class="s" x="95" y="82" text-anchor="middle">your library,</text>
-  <text class="s" x="95" y="99" text-anchor="middle">open on your Mac</text>
-  <text class="s" x="95" y="226" text-anchor="middle">changed only if you</text>
-  <text class="s" x="95" y="243" text-anchor="middle">ask to add a paper</text>
+  <!-- zones: who does which part -->
+  <rect class="zone z1" x="180" y="20" width="570" height="130" rx="14"/>
+  <text class="zh z1" x="196" y="41">ZOTERO MCP SERVER (third party)</text>
+  <text class="zs" x="704" y="41" text-anchor="end">searches and adds; does not touch Word</text>
+
+  <rect class="zone z2" x="180" y="160" width="570" height="328" rx="14"/>
+  <text class="zh z2" x="196" y="181">ZOTERO-CITE SKILL (this project)</text>
+  <text class="zs" x="704" y="181" text-anchor="end">rules + tools that make the Word document</text>
+
+  <rect class="zone z3" x="180" y="498" width="570" height="178" rx="14"/>
+  <text class="zh z3" x="196" y="519">ZOTERO'S WORD PLUGIN (part of Zotero)</text>
+  <text class="zs" x="704" y="519" text-anchor="end">formats the citations</text>
+
+  <rect class="app" x="20" y="20" width="150" height="656" rx="12"/>
+  <text class="t" x="95" y="52" text-anchor="middle">Zotero</text>
+  <text class="s" x="95" y="72" text-anchor="middle">your library,</text>
+  <text class="s" x="95" y="89" text-anchor="middle">open on your Mac</text>
+  <text class="s" x="95" y="270" text-anchor="middle">changed only if you</text>
+  <text class="s" x="95" y="287" text-anchor="middle">ask to add a reference</text>
 
   <!-- 1 -->
-  <line class="arrow" x1="172" y1="75" x2="298" y2="75" marker-start="url(#ah)" marker-end="url(#ah)"/>
-  <text class="n" x="235" y="62" text-anchor="middle">1  MCP server</text>
-  <text class="s" x="235" y="96" text-anchor="middle">search · add</text>
+  <line class="arrow" x1="172" y1="97" x2="298" y2="97" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text class="n" x="240" y="84" text-anchor="middle">1  search · add</text>
 
-  <rect class="box" x="300" y="30" width="440" height="90" rx="10"/>
-  <text class="t" x="320" y="60">Claude, connected to Zotero</text>
-  <text class="s" x="320" y="82">Finds papers in your library, or adds one from a DOI.</text>
-  <text class="s" x="320" y="100">Each paper has an item key, for example S4MBRNCS.</text>
+  <rect class="box" x="300" y="52" width="440" height="90" rx="10"/>
+  <text class="t" x="320" y="82">Claude, connected to Zotero</text>
+  <text class="s" x="320" y="104">Finds references in your library, or adds one from a DOI.</text>
+  <text class="s" x="320" y="122">Each has an item key, for example S4MBRNCS.</text>
 
   <!-- 2 -->
-  <line class="arrow" x1="340" y1="122" x2="340" y2="168" marker-end="url(#ah)"/>
-  <text class="n" x="356" y="150">2  Claude writes, citing by item key</text>
+  <line class="arrow" x1="720" y1="144" x2="720" y2="226" marker-end="url(#ah)"/>
+  <text class="n" text-anchor="end" x="706" y="210">2  Claude writes, citing by item key (rules: SKILL.md)</text>
 
-  <rect class="box" x="300" y="170" width="440" height="90" rx="10"/>
-  <text class="t" x="320" y="200">draft.md</text>
-  <text class="s" x="320" y="222">Your text, with citations written as keys:</text>
-  <text class="m" x="320" y="241">…Toll-like receptors [@S4MBRNCS].</text>
+  <rect class="box" x="300" y="228" width="440" height="90" rx="10"/>
+  <text class="t" x="320" y="258">draft.md</text>
+  <text class="s" x="320" y="280">Your text, with citations written as keys:</text>
+  <text class="m" x="320" y="299">…Toll-like receptors [@S4MBRNCS].</text>
 
   <!-- 3 -->
-  <line class="arrow" x1="340" y1="262" x2="340" y2="308" marker-end="url(#ah)"/>
-  <text class="n" x="356" y="290">3  Converter (pandoc), not the MCP server</text>
+  <line class="arrow" x1="720" y1="320" x2="720" y2="366" marker-end="url(#ah)"/>
+  <text class="n" text-anchor="end" x="706" y="348">3  Converter: zotero-word.lua, run by pandoc</text>
 
-  <rect class="box" x="300" y="310" width="440" height="110" rx="10"/>
-  <text class="t" x="320" y="340">Xmanuscript.docx</text>
-  <text class="s" x="320" y="362">A new Word file. The converter asks Zotero for each</text>
-  <text class="s" x="320" y="380">paper, numbers the citations, builds the reference list,</text>
-  <text class="s" x="320" y="398">and tags each citation with its Zotero item.</text>
+  <rect class="box" x="300" y="368" width="440" height="110" rx="10"/>
+  <text class="t" x="320" y="398">Xmanuscript.docx</text>
+  <text class="s" x="320" y="420">A new Word file. The converter asks Zotero for each</text>
+  <text class="s" x="320" y="438">reference, numbers the citations, builds the reference</text>
+  <text class="s" x="320" y="456">list, and tags each citation with its Zotero item.</text>
 
-  <line class="arrow" x1="172" y1="365" x2="298" y2="365" marker-end="url(#ah)"/>
-  <text class="s" x="235" y="355" text-anchor="middle">paper details</text>
-  <text class="s" x="235" y="384" text-anchor="middle">read-only</text>
+  <line class="arrow" x1="172" y1="423" x2="298" y2="423" marker-end="url(#ah)"/>
+  <text class="s" x="240" y="413" text-anchor="middle">reference details</text>
+  <text class="s" x="240" y="442" text-anchor="middle">read-only</text>
 
   <!-- 4 -->
-  <line class="arrow" x1="340" y1="422" x2="340" y2="468" marker-end="url(#ah)"/>
-  <text class="n" x="356" y="450">4  You open Xmanuscript.docx in Word</text>
+  <line class="arrow" x1="720" y1="480" x2="720" y2="564" marker-end="url(#ah)"/>
+  <text class="n" text-anchor="end" x="706" y="548">4  You open Xmanuscript.docx in Word</text>
 
-  <rect class="box you" x="300" y="470" width="440" height="100" rx="10"/>
-  <text class="t" x="320" y="500">Word, Zotero tab</text>
-  <text class="s" x="320" y="522">You click Refresh. Word's Zotero plugin reads the tags</text>
-  <text class="s" x="320" y="540">and asks Zotero for each paper. After that they are</text>
-  <text class="s" x="320" y="558">normal Zotero citations you can edit or restyle.</text>
+  <rect class="box you" x="300" y="566" width="440" height="100" rx="10"/>
+  <text class="t" x="320" y="596">Word, Zotero tab</text>
+  <text class="s" x="320" y="618">You click Refresh. Word's Zotero plugin reads the tags</text>
+  <text class="s" x="320" y="636">and asks Zotero for each reference. After that they are</text>
+  <text class="s" x="320" y="654">normal Zotero citations you can edit or restyle.</text>
 
   <!-- 5 -->
-  <line class="arrow" x1="298" y1="520" x2="172" y2="520" marker-start="url(#ah)" marker-end="url(#ah)"/>
-  <text class="n" x="235" y="507" text-anchor="middle">5  Refresh</text>
-  <text class="s" x="235" y="541" text-anchor="middle">Word ↔ Zotero</text>
+  <line class="arrow" x1="298" y1="616" x2="172" y2="616" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <text class="n" x="240" y="603" text-anchor="middle">5  Refresh</text>
+  <text class="s" x="240" y="637" text-anchor="middle">Word ↔ Zotero</text>
 </svg>
-<figcaption><strong>Figure 3.</strong> The route when Claude writes new text. Claude does steps 1 to 3; you do steps 4 and 5.</figcaption>
+<figcaption><strong>Figure 3.</strong> Which component does which step when Claude writes new text. Blue: the Zotero MCP server only searches Zotero and adds references (step 1). Green: the <code>zotero-cite</code> skill, made for this project, covers the writing rules and the conversion to a Word document (steps 2 and 3). Orange: Zotero's own Word plugin formats the citations after you open the file and click Refresh (steps 4 and 5). For an existing Word document, <code>zotero_docx_cite.py</code>, also part of the skill, replaces steps 2 and 3.</figcaption>
 </figure>
 
 <h3 id="s26">2.6 The skill files</h3>
