@@ -74,15 +74,7 @@ Use the zotero-cite skill. Add the paper with DOI [10.xxxx/xxxxx] to my Zotero c
 Use the zotero-cite skill. In [YOUR FILE.docx], cite [PAPER: first author and year, a few title words, or a DOI] right after the words "[EXACT WORDS FROM THE SENTENCE]". Use [STYLE, e.g. Nature] style. Find the paper in my Zotero library; if it is not there, tell me instead of inventing it. Tell me which key is which paper.
 ```
 
-Claude writes a copy, `[YOUR FILE].cited.docx`. The original, its formatting, comments and tracked changes stay as they are.
-
-**Write new text with in-text citations**
-
-```text
-Use the zotero-cite skill. Write [WHAT YOU WANT], citing only papers you find in my Zotero library. If a paper I need is not there, tell me instead of inventing one. Convert it to Xmanuscript.docx in [STYLE, e.g. Nature] style and give me the list of which key is which paper.
-```
-
-In both cases, open the Word file and click **Refresh** in the Zotero tab.
+Claude writes a copy, `[YOUR FILE].cited.docx`, and does not change the original. The copy keeps the formatting, comments and tracked changes. Open the copy in Word and click **Refresh** in the Zotero tab.
 
 ## Using the tools without Claude
 
