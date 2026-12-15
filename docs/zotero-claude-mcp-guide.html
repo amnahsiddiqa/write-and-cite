@@ -71,7 +71,7 @@
 
 <h1>WriteAndCite: Zotero citations with Claude</h1>
 <p class="byline">Amnah Siddiqa · 15 December 2026</p>
-<p class="goal"><strong>Goal</strong>This guide is for people who write with Claude (Anthropic's AI assistant) and keep their references in Zotero. It sets Claude up so that, when you send it one of the prompts in section 1, Claude finds papers in your Zotero library, adds new ones by DOI, and puts citations into a Word document. The citations are ordinary Zotero citations that you can edit in Word.</p>
+<p class="goal"><strong>Goal</strong>This guide is for people who write with Claude (Anthropic's AI assistant) and keep their references in Zotero. It sets Claude up so that, when you send it one of the prompts in section 1, Claude searches your Zotero library, adds new references by DOI, and inserts in-text citations and a reference list into a Word document. The citations are standard Zotero citations that remain editable in Word.</p>
 
 <nav class="toc" aria-label="Contents">
 <strong>Contents</strong>
@@ -79,9 +79,9 @@
   <li><a href="#s1">How to use: prompts to send to Claude</a>
     <ul>
       <li><a href="#s11">1.1 Try it in a new session</a></li>
-      <li><a href="#s12">1.2 Add a paper to Zotero</a></li>
-      <li><a href="#s13">1.3 Add a citation to a Word document</a></li>
-      <li><a href="#s14">1.4 Write new text with citations</a></li>
+      <li><a href="#s12">1.2 Add a reference to Zotero</a></li>
+      <li><a href="#s13">1.3 Insert an in-text citation into an existing Word document</a></li>
+      <li><a href="#s14">1.4 Write new text with in-text citations</a></li>
     </ul>
   </li>
   <li><a href="#s2">Set up (once)</a>
@@ -109,19 +109,19 @@
 </div>
 
 <div class="card" id="s12">
-  <div class="file"><strong>1.2 Add a paper to Zotero</strong><button data-copy>Copy</button></div>
+  <div class="file"><strong>1.2 Add a reference to Zotero</strong><button data-copy>Copy</button></div>
   <pre class="prompt"><code>Use the zotero-cite skill. Add the paper with DOI [10.xxxx/xxxxx] to my Zotero collection "[COLLECTION NAME]" and show me the title and authors Zotero found.</code></pre>
 </div>
 
 <div class="card" id="s13">
-  <div class="file"><strong>1.3 Add a citation to a Word document you already have</strong><button data-copy>Copy</button></div>
+  <div class="file"><strong>1.3 Insert an in-text citation into an existing Word document</strong><button data-copy>Copy</button></div>
   <p>Save the Word document in Word before you send the prompt. Claude reads the saved file, so it does not see changes you have not saved.</p>
   <pre class="prompt"><code>Use the zotero-cite skill. In [YOUR FILE.docx], cite [PAPER: first author and year, a few title words, or a DOI] right after the words "[EXACT WORDS FROM THE SENTENCE]". Use [STYLE, e.g. Nature] style. Find the paper in my Zotero library; if it is not there, tell me instead of inventing it. Tell me which key is which paper.</code></pre>
   <p>Claude writes a copy named <code>[YOUR FILE].cited.docx</code>. Claude does not change your original file. The copy keeps the formatting, comments and tracked changes of the original. Open the copy in Word and click Refresh in the Zotero tab; until you do, the new citation shows as "(Author, Year)".</p>
 </div>
 
 <div class="card" id="s14">
-  <div class="file"><strong>1.4 Write new text with citations</strong><button data-copy>Copy</button></div>
+  <div class="file"><strong>1.4 Write new text with in-text citations</strong><button data-copy>Copy</button></div>
   <pre class="prompt"><code>Use the zotero-cite skill. Write [WHAT YOU WANT, e.g. a 300-word introduction on X], citing only papers you find in my Zotero library. If a paper I need is not there, tell me instead of inventing one. Convert it to Xmanuscript.docx in [STYLE, e.g. Nature] style and give me the list of which key is which paper.</code></pre>
   <p>Each time you send this prompt, Claude creates a new Word file named <code>Xmanuscript.docx</code> in the folder where the session runs, replacing any file of that name. Open it in Word and click Refresh in the Zotero tab.</p>
 </div>
@@ -187,14 +187,14 @@ claude mcp list</code></pre>
 </figure>
 
 <h3 id="s25">2.5 How it works</h3>
-<p>Claude never types a reference itself. Claude cites a paper by the 8-character item key that Zotero assigned to it, for example <code>S4MBRNCS</code>. If a key does not exist in your Zotero library, the citation tool stops and writes no Word file. <strong>The Zotero MCP server only connects Claude to Zotero; it cannot put anything into a Word document.</strong> The citations are put into the Word document by two other tools, <code>zotero_docx_cite.py</code> and <code>zotero-word.lua</code>, which are part of the <code>zotero-cite</code> skill.</p>
+<p>Claude never types a reference itself. Claude cites a paper by the 8-character item key that Zotero assigned to it, for example <code>S4MBRNCS</code>. If a key does not exist in your Zotero library, the citation tool stops and writes no Word file. <strong>The Zotero MCP server only connects Claude to Zotero; it cannot modify a Word document.</strong> The in-text citations are inserted into the Word document by two other tools, <code>zotero_docx_cite.py</code> and <code>zotero-word.lua</code>, which are part of the <code>zotero-cite</code> skill.</p>
 <table>
   <thead><tr><th>Piece</th><th>What it does</th><th>Step in Figure 2</th></tr></thead>
   <tbody>
     <tr><td>Zotero MCP server (the <code>zotero</code> connector)</td><td>Lets Claude search your Zotero library and add papers to it.</td><td>1</td></tr>
     <tr><td><code>SKILL.md</code></td><td>The rules Claude follows, for example "cite only papers found in Zotero".</td><td>1 to 3</td></tr>
-    <tr><td><code>zotero_docx_cite.py</code></td><td>Inserts citations into a copy of a Word document you already have (prompt 1.3).</td><td>replaces 2 and 3</td></tr>
-    <tr><td><code>zotero-word.lua</code>, run by pandoc</td><td>Converts a draft Claude wrote into a new Word file with citations (prompts 1.1 and 1.4). Pandoc is a free program that converts documents between formats; Claude runs it for you.</td><td>3</td></tr>
+    <tr><td><code>zotero_docx_cite.py</code></td><td>Inserts in-text citations into a copy of an existing Word document (prompt 1.3).</td><td>replaces 2 and 3</td></tr>
+    <tr><td><code>zotero-word.lua</code>, run by pandoc</td><td>Converts a draft written by Claude into a new Word document with in-text citations (prompts 1.1 and 1.4). Pandoc is a free program that converts documents between formats; Claude runs it for you.</td><td>3</td></tr>
     <tr><td>Zotero's Word plugin</td><td>Formats the citations and builds the reference list when you click Refresh in Word's Zotero tab.</td><td>5</td></tr>
   </tbody>
 </table>

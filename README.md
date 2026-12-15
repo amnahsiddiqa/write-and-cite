@@ -1,8 +1,8 @@
 # WriteAndCite
 
-WriteAndCite is a Claude Code skill (named `zotero-cite`) that puts **live, editable Zotero citations into Word documents**.
+WriteAndCite is a Claude Code skill (named `zotero-cite`) that inserts **live, editable Zotero in-text citations into Word documents**.
 
-Claude finds papers in your Zotero library, adds new ones by DOI, and places citations in a `.docx`. They are the same fields Zotero's own Word plugin writes, so after one click on **Refresh** in Word's Zotero tab you can edit and restyle them like any Zotero citation.
+Claude searches your Zotero library, adds new references by DOI, and inserts in-text citations and a reference list into a `.docx`. They are the same fields Zotero's own Word plugin writes, so after one click on **Refresh** in Word's Zotero tab you can edit and restyle them like any Zotero citation.
 
 Claude never types a reference from memory. It cites a paper by its Zotero key, and a wrong key stops the tool before anything is written.
 
@@ -22,10 +22,10 @@ Claude never types a reference from memory. It cites a paper by its Zotero key, 
 
 | Piece | What it does | Source |
 |---|---|---|
-| Zotero MCP server | Lets Claude search your library and add papers. It cannot put anything into a Word document. | [`zotero-mcp-server`](https://github.com/54yyyu/zotero-mcp) (third party) |
+| Zotero MCP server | Lets Claude search your library and add papers. It cannot modify a Word document. | [`zotero-mcp-server`](https://github.com/54yyyu/zotero-mcp) (third party) |
 | `SKILL.md` | The rules Claude follows | this repository |
-| `zotero_docx_cite.py` | Inserts citations into a copy of a Word document you already have | this repository |
-| `zotero-word.lua` | A pandoc filter that converts a Markdown draft into a new Word document with citations | this repository |
+| `zotero_docx_cite.py` | Inserts in-text citations into a copy of an existing Word document | this repository |
+| `zotero-word.lua` | A pandoc filter that converts a Markdown draft into a new Word document with in-text citations | this repository |
 | Zotero's Word plugin | Formats the citations and builds the reference list when you click Refresh | Zotero |
 
 The two tools read each paper's details from the running Zotero app, so there is no reference file to export and no zotero.org API key.
@@ -62,13 +62,13 @@ claude mcp list
 
 Keep Zotero open and start Claude in any folder. Replace the parts in square brackets.
 
-**Add a paper to Zotero**
+**Add a reference to Zotero**
 
 ```text
 Use the zotero-cite skill. Add the paper with DOI [10.xxxx/xxxxx] to my Zotero collection "[COLLECTION NAME]" and show me the title and authors Zotero found.
 ```
 
-**Add a citation to a Word document you already have** (save it in Word first)
+**Insert an in-text citation into an existing Word document** (save it in Word first)
 
 ```text
 Use the zotero-cite skill. In [YOUR FILE.docx], cite [PAPER: first author and year, a few title words, or a DOI] right after the words "[EXACT WORDS FROM THE SENTENCE]". Use [STYLE, e.g. Nature] style. Find the paper in my Zotero library; if it is not there, tell me instead of inventing it. Tell me which key is which paper.
@@ -76,7 +76,7 @@ Use the zotero-cite skill. In [YOUR FILE.docx], cite [PAPER: first author and ye
 
 Claude writes a copy, `[YOUR FILE].cited.docx`. The original, its formatting, comments and tracked changes stay as they are.
 
-**Write new text with citations**
+**Write new text with in-text citations**
 
 ```text
 Use the zotero-cite skill. Write [WHAT YOU WANT], citing only papers you find in my Zotero library. If a paper I need is not there, tell me instead of inventing one. Convert it to Xmanuscript.docx in [STYLE, e.g. Nature] style and give me the list of which key is which paper.
@@ -88,7 +88,7 @@ In both cases, open the Word file and click **Refresh** in the Zotero tab.
 
 Citations use Zotero's 8-character item keys. To find one: `ZOTERO_LOCAL=true zotero-cli search "Querec 2006"`.
 
-**Cite in a Word document you already have**
+**Insert in-text citations into an existing Word document**
 
 ```bash
 python3 skills/zotero-cite/zotero_docx_cite.py paper.docx \
