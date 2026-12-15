@@ -170,7 +170,44 @@ Where this project differs: it needs no zotero.org API key, keeps the formatting
 
 This project does not need it. The pandoc filter here does the same conversion using Zotero's local API directly, so there is nothing extra to install in Zotero. The trade-off is readability: without Better BibTeX the draft cites with Zotero's own item keys (`[@S4MBRNCS]`) rather than readable ones.
 
-If you already write in Markdown, LaTeX or Quarto with Better BibTeX, its filter is a good choice for new documents. This project's existing-document tool has no Better BibTeX equivalent, and the two can be used side by side. Accepting Better BibTeX citation keys here is a possible later addition; it is not implemented.
+### The Better BibTeX route, step by step
+
+This outline is from the plugin's documentation, not from testing: Better BibTeX was not installed on the Mac this project was tested on, and its support for Zotero 10 was not checked. Follow the plugin's own instructions for the details.
+
+Setup, once:
+
+1. **Install the plugin in Zotero.** Download the `.xpi` file from the Better BibTeX website, then in Zotero: Tools → Plugins → gear icon → Install Plugin From File, and restart Zotero.
+2. **Let it create citation keys.** It does this automatically for every item. The key appears in the item's details, and you can add a "Citation Key" column to the item list.
+3. **Set up an automatic export.** Right-click a collection → Export Collection → format "Better BibLaTeX" or "Better CSL JSON" → tick "Keep updated" → save it as, say, `refs.bib` in your writing folder. Zotero rewrites that file whenever the collection changes.
+4. **Download its pandoc filter,** `zotero.lua`, from the Better BibTeX website into the writing folder.
+
+Each time you write:
+
+1. Claude reads `refs.bib` to see which papers exist and what their keys are.
+2. Claude writes the draft in Markdown, citing with readable keys such as `[@querec2006yellow]`.
+3. Claude converts the draft with pandoc and `zotero.lua`. A few settings at the top of the draft tell the filter which citation style to use. Zotero must be running, because the filter asks Better BibTeX for each paper.
+4. You open the Word file and click Refresh in the Zotero tab.
+
+### How the two routes compare
+
+| | Better BibTeX route | This project |
+|---|---|---|
+| Extra installs in Zotero | The plugin | None |
+| Key in the draft | `[@querec2006yellow]`, readable | `[@S4MBRNCS]`, Zotero's code |
+| Reference file | `refs.bib`, kept updated by Zotero | None; Zotero is asked directly |
+| New text → Word | Its `zotero.lua` filter | `zotero-word.lua` |
+| Citing in an existing Word manuscript | Not offered | `zotero_docx_cite.py` |
+| Adding papers by DOI | Not its job; still needs a Zotero connector | The Zotero MCP server |
+| Maintained by | A long-standing, widely used project | This repository |
+
+Better BibTeX would replace only one piece here, the converter for new text. The Zotero connector, the skill's rules and the existing-manuscript tool would stay, and the two can be used side by side.
+
+### When it is worth it
+
+- **Worth it** if you also write in LaTeX, Quarto or Markdown, or want citation keys you can read and type yourself.
+- **Not needed** if your work is mainly in Word manuscripts, which is what the existing-document tool is for.
+
+Accepting Better BibTeX citation keys in this project's tools is a possible later addition; it is not implemented.
 
 ## Disclaimer
 
