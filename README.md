@@ -1,6 +1,6 @@
-# CiteAssist
+# WriteCite
 
-CiteAssist is a Claude Code skill (named `zotero-cite`) that puts **live, editable Zotero citations into Word documents**.
+WriteCite is a Claude Code skill (named `zotero-cite`) that puts **live, editable Zotero citations into Word documents**.
 
 Claude finds papers in your Zotero library, adds new ones by DOI, and places citations in a `.docx`. They are the same fields Zotero's own Word plugin writes, so after one click on **Refresh** in Word's Zotero tab you can edit and restyle them like any Zotero citation.
 
@@ -45,8 +45,8 @@ The two tools read each paper's details from the running Zotero app, so there is
 **Option 2, by hand.**
 
 ```bash
-git clone https://github.com/amnahsiddiqa/cite-assist.git
-cd cite-assist
+git clone https://github.com/amnahsiddiqa/write-cite.git
+cd write-cite
 ./install.sh
 uv tool install zotero-mcp-server
 ZOTERO_LOCAL=true zotero-mcp authorize-local --app-name "Claude (zotero-mcp)"
