@@ -102,7 +102,13 @@
 <p>The prompts in this section work after the setup in section 2, which is needed once per Mac. That setup installs two things for your Claude account on this Mac, available in every folder:</p>
 <ol>
   <li><strong>One MCP server, named <code>zotero</code></strong> (the Zotero MCP server, from the package <code>zotero-mcp-server</code>). Claude uses it to search your Zotero library and to add references to it.</li>
-  <li><strong>One skill, named <code>zotero-cite</code></strong>, made of three files: <code>SKILL.md</code> (the rules Claude follows), <code>zotero_docx_cite.py</code> (inserts in-text citations into an existing Word document) and <code>zotero-word.lua</code> (converts new text into a Word document with in-text citations).</li>
+  <li><strong>One skill, named <code>zotero-cite</code></strong>, made of three files:
+    <ul>
+      <li><code>SKILL.md</code>: the rules Claude follows.</li>
+      <li><code>zotero_docx_cite.py</code>: inserts in-text citations into an existing Word document.</li>
+      <li><code>zotero-word.lua</code>: converts new text into a Word document with in-text citations.</li>
+    </ul>
+  </li>
 </ol>
 <p>Each grey box below is a prompt: a message that you copy with its Copy button, paste into the message box of a Claude session, and send. Claude then does the work. Keep the Zotero app open while you use these prompts. In each prompt, replace the parts in square brackets with your own words before you send it.</p>
 
