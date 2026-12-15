@@ -75,32 +75,61 @@
 <nav class="toc" aria-label="Contents">
 <strong>Contents</strong>
 <ol>
-  <li><a href="#s1">Set up (once)</a>
+  <li><a href="#s1">How to use</a>
     <ul>
-      <li><a href="#s11">1.1 Before you start</a></li>
-      <li><a href="#s12">1.2 Setup prompt to give Claude</a></li>
-      <li><a href="#s13">1.3 Setup instructions for Claude</a></li>
-      <li><a href="#s14">1.4 Where to see that it is installed</a></li>
-      <li><a href="#s15">1.5 How it works</a></li>
-      <li><a href="#s16">1.6 The skill files</a></li>
-      <li><a href="#s17">1.7 What has been tested</a></li>
+      <li><a href="#s11">1.1 Try it in a new session</a></li>
+      <li><a href="#s12">1.2 Add a paper to Zotero</a></li>
+      <li><a href="#s13">1.3 Add a citation to a Word document</a></li>
+      <li><a href="#s14">1.4 Write new text with citations</a></li>
     </ul>
   </li>
-  <li><a href="#s2">How to use</a>
+  <li><a href="#s2">Set up (once)</a>
     <ul>
-      <li><a href="#s21">2.1 Try it in a new session</a></li>
-      <li><a href="#s22">2.2 Add a paper to Zotero</a></li>
-      <li><a href="#s23">2.3 Add a citation to a Word document</a></li>
-      <li><a href="#s24">2.4 Write new text with citations</a></li>
+      <li><a href="#s21">2.1 Before you start</a></li>
+      <li><a href="#s22">2.2 Setup prompt to give Claude</a></li>
+      <li><a href="#s23">2.3 Setup instructions for Claude</a></li>
+      <li><a href="#s24">2.4 Where to see that it is installed</a></li>
+      <li><a href="#s25">2.5 How it works</a></li>
+      <li><a href="#s26">2.6 The skill files</a></li>
+      <li><a href="#s27">2.7 What has been tested</a></li>
     </ul>
   </li>
 </ol>
 </nav>
 
-<h2 id="s1">1. Set up (once)</h2>
-<p>You only read 1.1 and send the prompt in 1.2. Sections 1.3 to 1.7 are reference: what Claude does, how to check it, and what is under the hood.</p>
+<h2 id="s1">1. How to use</h2>
+<p>First time? Do the setup in section 2 once. Then keep Zotero open. Replace the parts in square brackets before sending.</p>
 
-<h3 id="s11">1.1 Before you start</h3>
+<div class="card" id="s11">
+  <div class="file"><strong>1.1 Try it in a new session</strong><button data-copy>Copy</button></div>
+  <p><strong>Start a new Claude session</strong>, in any folder. Sessions that were already open do not have the new tools.</p>
+  <pre class="prompt"><code>Use the zotero-cite skill. Search my Zotero library for two papers about [TOPIC], write two sentences that cite them, convert the draft to Xmanuscript.docx in Nature style, and give me the list of which key is which paper.</code></pre>
+  <p>Open <code>Xmanuscript.docx</code> in Word and click <strong>Refresh</strong> in the Zotero tab. Refresh lets Zotero format the citations and build the reference list. It is needed once for every Word file Claude gives you.</p>
+</div>
+
+<div class="card" id="s12">
+  <div class="file"><strong>1.2 Add a paper to Zotero</strong><button data-copy>Copy</button></div>
+  <pre class="prompt"><code>Use the zotero-cite skill. Add the paper with DOI [10.xxxx/xxxxx] to my Zotero collection "[COLLECTION NAME]" and show me the title and authors Zotero found.</code></pre>
+</div>
+
+<div class="card" id="s13">
+  <div class="file"><strong>1.3 Add a citation to a Word document you already have</strong><button data-copy>Copy</button></div>
+  <p>Save the document in Word first.</p>
+  <pre class="prompt"><code>Use the zotero-cite skill. In [YOUR FILE.docx], cite [PAPER: first author and year, a few title words, or a DOI] right after the words "[EXACT WORDS FROM THE SENTENCE]". Use [STYLE, e.g. Nature] style. Find the paper in my Zotero library; if it is not there, tell me instead of inventing it. Tell me which key is which paper.</code></pre>
+  <p>Claude writes a copy named <code>[YOUR FILE].cited.docx</code>. Your original, its formatting, comments and tracked changes stay as they are. Open the copy and click Refresh; until then the citation shows as "(Author, Year)".</p>
+</div>
+
+<div class="card" id="s14">
+  <div class="file"><strong>1.4 Write new text with citations</strong><button data-copy>Copy</button></div>
+  <pre class="prompt"><code>Use the zotero-cite skill. Write [WHAT YOU WANT, e.g. a 300-word introduction on X], citing only papers you find in my Zotero library. If a paper I need is not there, tell me instead of inventing one. Convert it to Xmanuscript.docx in [STYLE, e.g. Nature] style and give me the list of which key is which paper.</code></pre>
+  <p>This creates a new Word file each time. Open it and click Refresh.</p>
+</div>
+<p class="note">Limits: personal Zotero library only, not group libraries. In a Word document you already have, citations can go in the main text and tables, not in footnotes, headers or text boxes.</p>
+
+<h2 id="s2">2. Set up (once)</h2>
+<p>You only read 2.1 and send the prompt in 2.2. Sections 2.3 to 2.7 are reference: what Claude does, how to check it, and what is under the hood.</p>
+
+<h3 id="s21">2.1 Before you start</h3>
 <ul>
   <li><strong>Turn on Zotero's local API.</strong> In Zotero 10 or newer: Settings → Advanced → tick "Allow other applications on this computer to communicate with Zotero". Keep Zotero open while Claude works.</li>
   <li><strong>Check that Word has the Zotero tab.</strong> If not: Zotero → Settings → Cite → Word Processors → install the Word add-in.</li>
@@ -108,14 +137,14 @@
 </ul>
 <p>You type nothing in a terminal. Claude runs the commands and asks for your approval.</p>
 
-<div class="card" id="s12">
-  <div class="file"><strong>1.2 Setup prompt to give Claude</strong><button data-copy>Copy</button></div>
-  <p>Send this once. Then go to section 2.</p>
-  <pre class="prompt"><code>Read zotero-claude-mcp-guide.html in this folder and follow section 1.3, steps 1 to 4. Do everything yourself and tell me clearly when I need to do something. Finish by showing me that "claude mcp list" reports zotero as connected and that the three skill files exist.</code></pre>
+<div class="card" id="s22">
+  <div class="file"><strong>2.2 Setup prompt to give Claude</strong><button data-copy>Copy</button></div>
+  <p>Send this once. Then go to section 1.</p>
+  <pre class="prompt"><code>Read zotero-claude-mcp-guide.html in this folder and follow section 2.3, steps 1 to 4. Do everything yourself and tell me clearly when I need to do something. Finish by showing me that "claude mcp list" reports zotero as connected and that the three skill files exist.</code></pre>
   <p>Zotero will show a permission dialog. Click <strong>"Always Allow"</strong>; only you can click it. To take the permission back: Zotero → Settings → Advanced → Clear Write Authorizations.</p>
 </div>
 
-<h3 id="s13">1.3 Setup instructions for Claude</h3>
+<h3 id="s23">2.3 Setup instructions for Claude</h3>
 <p>Claude: follow these steps in order. Ask before installing anything or changing Claude's configuration. Never click the Zotero permission dialog for the user.</p>
 
 <h4>Step 1. Check the setup</h4>
@@ -123,7 +152,7 @@
 pandoc --version | head -1
 which uv zotero-mcp</code></pre>
 <ul>
-  <li>The first command must print <code>200</code>. Otherwise Zotero is closed or its local API is off (section 1.1).</li>
+  <li>The first command must print <code>200</code>. Otherwise Zotero is closed or its local API is off (section 2.1).</li>
   <li>pandoc must be 3.1.1 or newer. If it is missing, ask the user, then <code>brew install pandoc</code>.</li>
 </ul>
 
@@ -144,7 +173,7 @@ claude mcp list</code></pre>
 <pre><code>ls -la ~/.claude/skills/zotero-cite</code></pre>
 <p>All three files must be listed. Then tell the user to start a new session.</p>
 
-<h3 id="s14">1.4 Where to see that it is installed</h3>
+<h3 id="s24">2.4 Where to see that it is installed</h3>
 <p>Check in a session started after the setup.</p>
 <ul>
   <li><strong>The skill:</strong> type <code>/zotero-cite</code> in the message box; it is offered under "Skills". Its files are in <code>~/.claude/skills/zotero-cite</code>.</li>
@@ -156,15 +185,15 @@ claude mcp list</code></pre>
   <figcaption><strong>Figure 1.</strong> The <code>/mcp</code> menu after the first message of a session.</figcaption>
 </figure>
 
-<h3 id="s15">1.5 How it works</h3>
+<h3 id="s25">2.5 How it works</h3>
 <p>Claude never types a reference itself. It cites a paper by the key Zotero gave it, and a wrong key stops the work. <strong>The Zotero MCP server only connects Claude to Zotero; it cannot put anything into a Word document.</strong> Two separate tools in the skill do that.</p>
 <table>
   <thead><tr><th>Piece</th><th>What it does</th><th>Step in Figure 2</th></tr></thead>
   <tbody>
     <tr><td>Zotero MCP server (the <code>zotero</code> connector)</td><td>Lets Claude search your Zotero library and add papers to it.</td><td>1</td></tr>
     <tr><td><code>SKILL.md</code></td><td>The rules Claude follows, for example "cite only papers found in Zotero".</td><td>1 to 3</td></tr>
-    <tr><td><code>zotero_docx_cite.py</code></td><td>Inserts citations into a copy of a Word document you already have (prompt 2.3).</td><td>replaces 2 and 3</td></tr>
-    <tr><td><code>zotero-word.lua</code>, run by pandoc</td><td>Converts a draft Claude wrote into a new Word file with citations (prompts 2.1 and 2.4). Pandoc is a free program that converts documents between formats; Claude runs it for you.</td><td>3</td></tr>
+    <tr><td><code>zotero_docx_cite.py</code></td><td>Inserts citations into a copy of a Word document you already have (prompt 1.3).</td><td>replaces 2 and 3</td></tr>
+    <tr><td><code>zotero-word.lua</code>, run by pandoc</td><td>Converts a draft Claude wrote into a new Word file with citations (prompts 1.1 and 1.4). Pandoc is a free program that converts documents between formats; Claude runs it for you.</td><td>3</td></tr>
     <tr><td>Zotero's Word plugin</td><td>Formats the citations when you click Refresh.</td><td>5</td></tr>
   </tbody>
 </table>
@@ -235,8 +264,8 @@ claude mcp list</code></pre>
 <figcaption><strong>Figure 2.</strong> The route when Claude writes new text. Claude does steps 1 to 3; you do steps 4 and 5.</figcaption>
 </figure>
 
-<h3 id="s16">1.6 The skill files</h3>
-<p>The three files that step 4 of section 1.3 installs. Section 1.5 says what each does. You never need to open them.</p>
+<h3 id="s26">2.6 The skill files</h3>
+<p>The three files that step 4 of section 2.3 installs. Section 2.5 says what each does. You never need to open them.</p>
 <div class="card file">
   <span><code>SKILL.md</code></span>
   <button data-file="SKILL.md">Download</button>
@@ -253,41 +282,12 @@ claude mcp list</code></pre>
 </div>
 <details><summary>Show contents</summary><pre><code data-show="zotero-word.lua"></code></pre></details>
 
-<h3 id="s17">1.7 What has been tested</h3>
+<h3 id="s27">2.7 What has been tested</h3>
 <p>On one Mac, with Zotero 10.0.10, pandoc 3.1.9, zotero-mcp-server 0.18.0 and Microsoft Word.</p>
 <ul>
   <li><strong>Tested:</strong> searching and adding by DOI; inserting citations into Word documents that had bold, italics, a table, or earlier Zotero citations; converting new text; Refresh in Word for all of these; connecting the server (step 3); the <code>/mcp</code> menu.</li>
   <li><strong>Not tested:</strong> step 4 as written and the skill in a new session; the desktop app chat setup in step 3; the four <code>zotero:</code> prompts; adding by PubMed ID; group libraries; Windows and Linux.</li>
 </ul>
-
-<h2 id="s2">2. How to use</h2>
-<p>Keep Zotero open. Replace the parts in square brackets before sending.</p>
-
-<div class="card" id="s21">
-  <div class="file"><strong>2.1 Try it in a new session</strong><button data-copy>Copy</button></div>
-  <p><strong>Start a new Claude session</strong>, in any folder. Sessions that were already open do not have the new tools.</p>
-  <pre class="prompt"><code>Use the zotero-cite skill. Search my Zotero library for two papers about [TOPIC], write two sentences that cite them, convert the draft to Xmanuscript.docx in Nature style, and give me the list of which key is which paper.</code></pre>
-  <p>Open <code>Xmanuscript.docx</code> in Word and click <strong>Refresh</strong> in the Zotero tab. Refresh lets Zotero format the citations and build the reference list. It is needed once for every Word file Claude gives you.</p>
-</div>
-
-<div class="card" id="s22">
-  <div class="file"><strong>2.2 Add a paper to Zotero</strong><button data-copy>Copy</button></div>
-  <pre class="prompt"><code>Use the zotero-cite skill. Add the paper with DOI [10.xxxx/xxxxx] to my Zotero collection "[COLLECTION NAME]" and show me the title and authors Zotero found.</code></pre>
-</div>
-
-<div class="card" id="s23">
-  <div class="file"><strong>2.3 Add a citation to a Word document you already have</strong><button data-copy>Copy</button></div>
-  <p>Save the document in Word first.</p>
-  <pre class="prompt"><code>Use the zotero-cite skill. In [YOUR FILE.docx], cite [PAPER: first author and year, a few title words, or a DOI] right after the words "[EXACT WORDS FROM THE SENTENCE]". Use [STYLE, e.g. Nature] style. Find the paper in my Zotero library; if it is not there, tell me instead of inventing it. Tell me which key is which paper.</code></pre>
-  <p>Claude writes a copy named <code>[YOUR FILE].cited.docx</code>. Your original, its formatting, comments and tracked changes stay as they are. Open the copy and click Refresh; until then the citation shows as "(Author, Year)".</p>
-</div>
-
-<div class="card" id="s24">
-  <div class="file"><strong>2.4 Write new text with citations</strong><button data-copy>Copy</button></div>
-  <pre class="prompt"><code>Use the zotero-cite skill. Write [WHAT YOU WANT, e.g. a 300-word introduction on X], citing only papers you find in my Zotero library. If a paper I need is not there, tell me instead of inventing one. Convert it to Xmanuscript.docx in [STYLE, e.g. Nature] style and give me the list of which key is which paper.</code></pre>
-  <p>This creates a new Word file each time. Open it and click Refresh.</p>
-</div>
-<p class="note">Limits: personal Zotero library only, not group libraries. In a Word document you already have, citations can go in the main text and tables, not in footnotes, headers or text boxes.</p>
 
 </main>
 
