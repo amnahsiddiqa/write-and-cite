@@ -78,7 +78,7 @@
 <ol>
   <li><a href="#s1">How to use: prompts to send to Claude</a>
     <ul>
-      <li><a href="#s11">1.1 Try it in a new session</a></li>
+      <li><a href="#s11">1.1 Test the setup</a></li>
       <li><a href="#s12">1.2 Add a reference to Zotero</a></li>
       <li><a href="#s13">1.3 Insert an in-text citation into an existing Word document</a></li>
       <li><a href="#s14">1.4 Write new text with in-text citations</a></li>
@@ -107,8 +107,8 @@
 <p>Each grey box below is a prompt: a message that you copy with its Copy button, paste into the message box of a Claude session, and send. Claude then does the work. Keep the Zotero app open while you use these prompts. In each prompt, replace the parts in square brackets with your own words before you send it.</p>
 
 <div class="card" id="s11">
-  <div class="file"><strong>1.1 Try it in a new session</strong><button data-copy>Copy</button></div>
-  <p><strong>Start a new Claude session</strong>, in any folder. A Claude session that was already open before the setup in section 2 finished, including the session that ran the setup, does not have the <code>zotero</code> connector or the <code>zotero-cite</code> skill. Claude loads both only when a session starts.</p>
+  <div class="file"><strong>1.1 Test the setup</strong><button data-copy>Copy</button></div>
+  <p>Send this prompt once, to confirm that the setup in section 2 worked. First <strong>start a new Claude session</strong>, in any folder. A Claude session that was already open before the setup in section 2 finished, including the session that ran the setup, does not have the <code>zotero</code> connector or the <code>zotero-cite</code> skill. Claude loads both only when a session starts.</p>
   <pre class="prompt"><code>Use the zotero-cite skill. Search my Zotero library for two papers about [TOPIC], write two sentences that cite them, convert the draft to Xmanuscript.docx in Nature style, and give me the list of which key is which paper.</code></pre>
   <p>Open <code>Xmanuscript.docx</code> in Word and click <strong>Refresh</strong> in the Zotero tab. Clicking Refresh makes Zotero format the citations in your chosen style and build the reference list. Click it once in every Word file that Claude creates.</p>
 </div>
@@ -145,7 +145,7 @@
 
 <div class="card" id="s22">
   <div class="file"><strong>2.2 Setup prompt to give Claude</strong><button data-copy>Copy</button></div>
-  <p>Send this prompt once, in the Claude session you started in 2.1. When Claude reports that the setup is finished, go to section 1.1.</p>
+  <p>Send this prompt once, in the Claude session you started in 2.1. When Claude reports that the setup is finished, go to section 1.1 to test the setup.</p>
   <pre class="prompt"><code>Read zotero-claude-mcp-guide.html in this folder and follow section 2.3, steps 1 to 4. Do everything yourself and tell me clearly when I need to do something. Finish by showing me that "claude mcp list" reports zotero as connected and that the three skill files exist.</code></pre>
   <p>During the setup, the Zotero app shows a dialog asking whether Claude may add items to your library. Click <strong>"Always Allow"</strong> yourself; Claude is not allowed to click it. To withdraw this permission later: Zotero → Settings → Advanced → Clear Write Authorizations.</p>
 </div>
