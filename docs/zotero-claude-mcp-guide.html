@@ -90,7 +90,7 @@
       <li><a href="#s22">2.2 Setup prompt to give Claude</a></li>
       <li><a href="#s23">2.3 Setup instructions for Claude</a></li>
       <li><a href="#s24">2.4 Where to see that it is installed</a></li>
-      <li><a href="#s25">2.5 How it works</a></li>
+      <li><a href="#s25">2.5 How it works under the hood</a></li>
       <li><a href="#s26">2.6 The skill files</a></li>
       <li><a href="#s27">2.7 What has been tested</a></li>
     </ul>
@@ -144,7 +144,7 @@
 <ul>
   <li><a href="#s23">2.3</a>: the steps Claude follows during the setup.</li>
   <li><a href="#s24">2.4</a>: how to check that the setup worked.</li>
-  <li><a href="#s25">2.5</a>: how the MCP server, the skill and Word work together.</li>
+  <li><a href="#s25">2.5</a>: how the MCP server, the skill and Word work together under the hood.</li>
   <li><a href="#s26">2.6</a>: the three skill files that the setup installs.</li>
   <li><a href="#s27">2.7</a>: what has been tested and what has not.</li>
 </ul>
@@ -205,7 +205,7 @@ claude mcp list</code></pre>
   <figcaption><strong>Figure 1.</strong> The <code>/mcp</code> menu after the first message of a session.</figcaption>
 </figure>
 
-<h3 id="s25">2.5 How it works</h3>
+<h3 id="s25">2.5 How it works under the hood</h3>
 <p>Claude never types a reference itself. Claude cites a paper by the 8-character item key that Zotero assigned to it, for example <code>S4MBRNCS</code>. If a key does not exist in your Zotero library, the citation tool stops and writes no Word file. <strong>The Zotero MCP server only connects Claude to Zotero; it cannot modify a Word document.</strong> The in-text citations are inserted into the Word document by two other tools, <code>zotero_docx_cite.py</code> and <code>zotero-word.lua</code>, which are part of the <code>zotero-cite</code> skill.</p>
 <table>
   <thead><tr><th>Piece</th><th>What it does</th><th>Step in Figure 2</th></tr></thead>
