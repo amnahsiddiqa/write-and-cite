@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Amnah Siddiqa">
+<meta name="date" content="2026-12-15">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zotero citations with Claude (Mac)</title>
 <style>
@@ -15,6 +17,7 @@
   h1 { font-size: 1.7rem; line-height:1.25; margin: 0 0 8px; }
   h2 { font-size: 1.2rem; margin: 40px 0 10px; padding-top: 22px; border-top: 1px solid var(--line); }
   h3 { font-size: 1rem; margin: 22px 0 6px; }
+  p.byline { color: var(--muted); font-size: 0.92rem; margin: 0 0 12px; }
   p.lead { color: var(--muted); margin-top: 0; }
   ol, ul { padding-left: 1.3em; }
   li { margin: 6px 0; }
@@ -53,12 +56,17 @@
   nav.toc a { color: var(--accent); text-decoration: none; }
   nav.toc a:hover { text-decoration: underline; }
   :target { scroll-margin-top: 12px; }
+  @media (min-width: 1080px) {
+    main { margin-left: max(290px, calc((100vw - 760px) / 2)); margin-right: 0; }
+    nav.toc { position: fixed; top: 40px; left: calc(max(290px, (100vw - 760px) / 2) - 270px); width: 250px; max-height: calc(100vh - 80px); overflow-y: auto; margin: 0; font-size: 0.92rem; }
+  }
 </style>
 </head>
 <body>
 <main>
 
 <h1>Zotero citations with Claude</h1>
+<p class="byline">Amnah Siddiqa · 15 December 2026</p>
 <p class="lead">Claude finds papers in your Zotero library, adds new ones by DOI, and puts citations into a Word document. The citations are ordinary Zotero citations that you can edit in Word.</p>
 
 <nav class="toc" aria-label="Contents">
