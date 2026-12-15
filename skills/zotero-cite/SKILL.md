@@ -1,13 +1,13 @@
 ---
 name: zotero-cite
-description: Put live, editable Zotero citations into Word documents. Inserts citations into an existing .docx manuscript, or writes new text and converts it to a Word file, citing only papers found in the user's Zotero library. Also adds papers to Zotero by DOI or PubMed ID. Use when the user asks to cite from Zotero, add an inline citation, add a citation to a Word document or manuscript, add a paper to Zotero, or make a Word document with Zotero citations.
+description: Put live, editable Zotero citations into Word documents. Inserts citations into an existing Word document, or writes new text and converts it to a Word file, citing only papers found in the user's Zotero library. Also adds papers to Zotero by DOI or PubMed ID. Use when the user asks to cite from Zotero, add an inline citation, add a citation to a Word document, add a paper to Zotero, or make a Word document with Zotero citations.
 ---
 
 # Zotero citations in Word
 
 Find or add papers in the user's Zotero library and cite them by Zotero item key, so that the citations in Word are real Zotero citations. There are two routes; pick by what the user has:
 
-- **The user has a Word document already** (a manuscript, a draft): insert the citations into it. Go to step 2A.
+- **The user has a Word document already**: insert the citations into it. Go to step 2A.
 - **The user wants new text written**: write a Markdown draft and convert it to a new Word file. Go to step 2B.
 
 Files of this skill, all in `~/.claude/skills/zotero-cite/`:
@@ -52,18 +52,17 @@ ZOTERO_LOCAL=true zotero-cli add doi 10.xxxx/xxxxx --attach-mode none --if-exist
 ## 2A. Cite in an existing Word document
 
 ```bash
-python3 "$HOME/.claude/skills/zotero-cite/zotero_docx_cite.py" manuscript.docx \
+python3 "$HOME/.claude/skills/zotero-cite/zotero_docx_cite.py" paper.docx \
   --after "exact words from the document" --keys KEY1 \
   --after "another phrase" --keys KEY2,KEY3
 ```
 
 - Each citation goes right after its `--after` phrase. Copy the phrase exactly from the document and make it long enough to appear only once; otherwise the tool stops and says so. `KEY1,KEY2` cites several papers in one citation.
-- The result is a new file, `manuscript.cited.docx`. The original is not changed, and formatting, comments and tracked changes are kept. Nothing is written if any phrase or key is wrong.
+- The result is a new file, `paper.cited.docx`. The original is not changed, and formatting, comments and tracked changes are kept. Nothing is written if any phrase or key is wrong.
 - A reference list is added at the end if the document has none. To place it, the user can type a paragraph containing only `[@bibliography]`.
 - For a document with no Zotero citations yet, add `--style nature` (or `apa`, etc.) so Zotero does not have to ask. For superscript styles such as nature, also add `--no-space`.
 - The user can also type markers such as `[@KEY]` or `[@KEY1; @KEY2]` in the document themselves; the tool converts every marker it finds.
 - Use `--in-place` only if the user asks to change the document itself. It makes a dated backup first and refuses while the document is open in Word.
-- Only the document body is covered (including tables), not footnotes, headers or text boxes.
 
 Then go to step 4.
 
@@ -101,6 +100,7 @@ pandoc draft.md --csl "$HOME/Zotero/styles/nature.csl" \
 
 ## Limits
 
-- Route 2B creates a new Word file from the draft each time. To add to an existing manuscript, use route 2A instead.
-- Route 2A cannot see changes the user has not saved yet. Ask them to save the document in Word first.
+- Route 2A reads the saved file. Ask the user to save the document in Word first.
+- Route 2A covers the document body and tables, not footnotes, headers or text boxes.
+- Route 2B creates a new Word file each time.
 - Only the personal Zotero library is covered, not group libraries.
