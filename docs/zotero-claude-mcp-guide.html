@@ -63,6 +63,7 @@
     main { margin-left: max(290px, calc((100vw - 760px) / 2)); margin-right: 0; }
     nav.toc { position: fixed; top: 40px; left: calc(max(290px, (100vw - 760px) / 2) - 270px); width: 250px; max-height: calc(100vh - 80px); overflow-y: auto; margin: 0; font-size: 0.92rem; }
   }
+  pre.prompt::before { content: "Prompt to send to Claude"; display: block; font: 600 0.72rem -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -70,12 +71,12 @@
 
 <h1>WriteAndCite: Zotero citations with Claude</h1>
 <p class="byline">Amnah Siddiqa · 15 December 2026</p>
-<p class="goal"><strong>Goal</strong>Claude finds papers in your Zotero library, adds new ones by DOI, and puts citations into a Word document. The citations are ordinary Zotero citations that you can edit in Word.</p>
+<p class="goal"><strong>Goal</strong>This guide is for people who write with Claude (Anthropic's AI assistant) and keep their references in Zotero. It sets Claude up so that, when you send it one of the prompts in section 1, Claude finds papers in your Zotero library, adds new ones by DOI, and puts citations into a Word document. The citations are ordinary Zotero citations that you can edit in Word.</p>
 
 <nav class="toc" aria-label="Contents">
 <strong>Contents</strong>
 <ol>
-  <li><a href="#s1">How to use</a>
+  <li><a href="#s1">How to use: prompts to send to Claude</a>
     <ul>
       <li><a href="#s11">1.1 Try it in a new session</a></li>
       <li><a href="#s12">1.2 Add a paper to Zotero</a></li>
@@ -97,8 +98,8 @@
 </ol>
 </nav>
 
-<h2 id="s1">1. How to use</h2>
-<p>If you have not done the setup in section 2 yet, do it first; it is needed once per Mac. Keep the Zotero app open while you use these prompts. In each prompt, replace the parts in square brackets with your own words before you send it.</p>
+<h2 id="s1">1. How to use: prompts to send to Claude</h2>
+<p>If you have not done the setup in section 2 yet, do it first; it is needed once per Mac. Each grey box below is a prompt: a message that you copy with its Copy button, paste into the message box of a Claude session, and send. Claude then does the work. Keep the Zotero app open while you use these prompts. In each prompt, replace the parts in square brackets with your own words before you send it.</p>
 
 <div class="card" id="s11">
   <div class="file"><strong>1.1 Try it in a new session</strong><button data-copy>Copy</button></div>
