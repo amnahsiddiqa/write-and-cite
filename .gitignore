@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.cited.docx
+*.backup-*.docx
+~$*
